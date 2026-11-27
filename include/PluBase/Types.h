@@ -26,6 +26,10 @@ typedef glm::ivec2 IVec2;
 typedef glm::ivec3 IVec3;
 typedef glm::ivec4 IVec4;
 
+typedef glm::uvec2 UVec2;
+typedef glm::uvec3 UVec3;
+typedef glm::uvec4 UVec4;
+
 typedef glm::mat4 Matrix4;
 
 typedef glm::quat Quaternion;
