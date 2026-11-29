@@ -6,6 +6,7 @@
 #define PLUBASE_LOG_H
 
 #include "PluBase/Base.h"
+#include "PluBase/StringFormat.h"
 #include <spdlog/spdlog.h>
 #include <spdlog/fmt/ostr.h>
 
