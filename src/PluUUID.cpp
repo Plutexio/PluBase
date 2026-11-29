@@ -5,16 +5,28 @@
 
 #include <random>
 
-static std::random_device s_RandomDevice;
-static std::mt19937_64 s_RandomEngine(s_RandomDevice());
-static std::uniform_int_distribution<UInt64> s_UniformDistribution;
+namespace
+{
+	// One generator per thread, so ids can be made on any thread without locking. Seeded with
+	// 256 bits: ids are saved to disk, and with a 32-bit seed two threads or two launches could
+	// draw the same sequence. Separate from PluRandom, whose Seed() would make ids repeat.
+	std::mt19937_64& UuidEngine()
+	{
+		thread_local std::mt19937_64 engine = [] {
+			std::random_device device;
+			std::seed_seq seed{device(), device(), device(), device(),
+			                   device(), device(), device(), device()};
+			return std::mt19937_64(seed);
+		}();
+		return engine;
+	}
+}
 
 Plu::PluUUID::PluUUID()
 {
-	mUUID = s_UniformDistribution(s_RandomEngine);
-	while (mUUID == 0) {
-		mUUID = s_UniformDistribution(s_RandomEngine);
-	}
+	do {
+		mUUID = UuidEngine()();
+	} while (mUUID == 0);
 }
 
 Plu::PluUUID::PluUUID(UInt64 UUID)

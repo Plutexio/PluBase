@@ -14,6 +14,7 @@ namespace Plu
 	{
 		UInt64 mUUID;
 	public:
+		// A new random id. Safe to call on any thread.
 		PluUUID();
 		PluUUID(UInt64 UUID);
 		PluUUID(const PluUUID& other);
