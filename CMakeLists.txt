@@ -12,6 +12,7 @@ add_library(PluBase SHARED
         src/Log.cpp
         src/PluUUID.cpp
         src/ThreadAffinity.cpp
+        src/ThreadOwnerToken.cpp
 )
 add_library(PluBase::PluBase ALIAS PluBase)
 
@@ -36,6 +37,9 @@ target_link_libraries(PluBase PUBLIC PluSTL::PluSTL spdlog::spdlog glm::glm)
 
 target_compile_definitions(PluBase
         PRIVATE PLU_BUILD_PLUBASE
+        # src/ThreadOwnerToken.cpp holds PluSTL's current-owner slot for everything that links PluBase.
+        PRIVATE PLUSTL_OWNER_TOKEN_EXPORTS
+        PUBLIC PLUSTL_EXTERNAL_OWNER_TOKEN
         # PUBLIC because the asserts are macros: they expand in the consumer's translation units.
         PUBLIC $<$<CONFIG:Debug>:PLU_DEBUG>
 )
