@@ -9,30 +9,32 @@
 
 namespace Plu
 {
+	using PluUUIDType = UInt64;
+
 	//0 is invalid UUID
 	class PLUBASE_API PluUUID
 	{
-		UInt64 mUUID;
+		PluUUIDType mUUID;
 	public:
 		// A new random id. Safe to call on any thread.
 		PluUUID();
-		PluUUID(UInt64 UUID);
+		PluUUID(PluUUIDType UUID);
 		PluUUID(const PluUUID& other);
 		~PluUUID() = default;
 
 		bool operator ==(const PluUUID& other) const { return (mUUID == other.mUUID); }
-		bool operator ==(const UInt64& other) const { return (mUUID == other); }
-		bool operator !=(const UInt64& other) const { return (mUUID != other); }
+		bool operator ==(const PluUUIDType& other) const { return (mUUID == other); }
+		bool operator !=(const PluUUIDType& other) const { return (mUUID != other); }
 		bool operator !=(const PluUUID& other) const { return (mUUID != other.mUUID); }
 		PluUUID& operator =(const PluUUID& other);
-		operator UInt64() const { return (mUUID); }
+		operator PluUUIDType() const { return (mUUID); }
 
 		[[nodiscard]] inline String toString() const
 		{
 			return String::FromInt(mUUID);
 		}
 
-		[[nodiscard]] inline UInt64 getUUID() const { return mUUID; }
+		[[nodiscard]] inline PluUUIDType getUUID() const { return mUUID; }
 
 		[[nodiscard]] inline bool isValid() const { return mUUID != 0; }
 

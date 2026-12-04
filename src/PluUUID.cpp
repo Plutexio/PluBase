@@ -29,7 +29,7 @@ Plu::PluUUID::PluUUID()
 	} while (mUUID == 0);
 }
 
-Plu::PluUUID::PluUUID(UInt64 UUID)
+Plu::PluUUID::PluUUID(PluUUIDType UUID)
 {
 	mUUID = UUID;
 }
